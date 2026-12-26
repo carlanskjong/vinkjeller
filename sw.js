@@ -1,0 +1,7 @@
+const V="vinkjeller-43defeb57b",F=["./", "index.html", "app.js", "boot.js", "three.min.js", "fonts.css", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png", "fonts/figtree-latin-400-normal.woff2", "fonts/figtree-latin-500-normal.woff2", "fonts/figtree-latin-700-normal.woff2", "fonts/young-serif-latin-400-normal.woff2"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("vinkjeller-")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+const blob=id=>new Promise(y=>{const r=indexedDB.open("vinkjeller",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onerror=()=>y(null);r.onsuccess=()=>{const d=r.result,q=d.transaction("kv").objectStore("kv").get("blob:"+id);q.onsuccess=()=>{y(q.result||null);d.close()};q.onerror=()=>{y(null);d.close()}}});
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin)return;const m=u.pathname.match(/\/_blob\/([\w-]+)$/);
+if(m)return e.respondWith(blob(m[1]).then(b=>b?new Response(b,{headers:{"Content-Type":b.type||"image/jpeg"}}):new Response("",{status:404})));
+e.respondWith(caches.open(V).then(async c=>await c.match(e.request,{ignoreSearch:true})||(e.request.mode==="navigate"&&await c.match("index.html"))||fetch(e.request)))});
