@@ -75,7 +75,7 @@ async function logout(b){if(pending()){b.disabled=true;await sync(true).catch(()
   if(pending()&&!await ask("Noe er ikke lagret på nett","De siste endringene finnes bare på denne enheten. Logger du ut nå, forsvinner de.","Bli innlogget","Logg ut likevel").then(x=>!x))return;
   running=false;uid=null;try{await sb.auth.signOut({scope:"local"})}catch{}await wipe();location.reload()}
 
-(async()=>{if("serviceWorker"in navigator)try{await navigator.serviceWorker.register("sw.js");await Promise.race([navigator.serviceWorker.ready.then(()=>navigator.serviceWorker.controller||new Promise(r=>navigator.serviceWorker.addEventListener("controllerchange",r,{once:true}))),wait(2500)])}catch{}
+(async()=>{if("serviceWorker"in navigator)try{const had=!!navigator.serviceWorker.controller,reg=await navigator.serviceWorker.register("sw.js");/* ny versjon tas i bruk med en gang; tjenesten laster siden på nytt, dette er reserven */if(had)navigator.serviceWorker.addEventListener("controllerchange",()=>setTimeout(()=>location.reload(),2500),{once:true});document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{})});await Promise.race([navigator.serviceWorker.ready.then(()=>navigator.serviceWorker.controller||new Promise(r=>navigator.serviceWorker.addEventListener("controllerchange",r,{once:true}))),wait(2500)])}catch{}
 navigator.storage?.persist?.().catch(()=>{});
 let owner=await get("owner");Y={...Y,...await get("sync")};
 let user=null,off=false;const s=await Promise.race([sb.auth.getSession(),wait(3500).then(()=>({late:true}))]);
