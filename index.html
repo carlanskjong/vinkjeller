@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2e0d19"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vinkjeller"><meta name="robots" content="noindex"><title>Vinkjelleren min</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://pdbeugkqbgxkfjgvnlsf.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#2e0d19"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vinkjeller"><meta name="robots" content="noindex"><title>Vinkjelleren min</title>
 <link rel="stylesheet" href="fonts.css">
 <style>:root{color-scheme:light dark;--bg:light-dark(#fff,#160d11);--soft:light-dark(#f5f1f0,#22161b);--ink:light-dark(#21151a,#f3ebed);--mute:light-dark(#6a5a60,#b7a6ac);--line:light-dark(#e3dbdb,#3b2a31);--acc:light-dark(#7a1735,#f29db4);--on:light-dark(#fff,#2a0914);--klar:light-dark(#1f6b47,#72cf9f);--snart:light-dark(#a14d00,#f3ae5c);--vent:light-dark(#2c5a90,#98bdf0);--forbi:light-dark(#77676d,#ab9aa1);--ukjent:light-dark(#77676d,#ab9aa1);--band:#2e0d19;--wood:#40261b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -9,7 +9,7 @@ h1,h2,h3,.y,.num b{font-variant-numeric:lining-nums;}h1,h2,h3,.y{font-family:"Yo
 h1{font-size:30px}h2{font-size:23px}h3{font-size:18px}p{margin:0}
 .wrap{max-width:1100px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-section>.wrap>*+*{margin-top:14px}section h2{margin-top:30px!important}
+:is(section,#full)>.wrap>*+*{margin-top:14px}section h2{margin-top:30px!important}
 .m{color:var(--mute);font-size:14px}[hidden]{display:none!important}a{color:var(--acc)}
 button,input,select,textarea{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:9px 14px}
 input,select,textarea{width:100%;display:block;font-size:16px}textarea{min-height:76px;resize:vertical}
@@ -113,8 +113,18 @@ body{display:flex;flex-direction:column}nav{order:1}#warn{order:2}main{order:3;p
 #edit{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;align-items:start}#edit>*{margin:0!important}
 }
 @media(max-width:350px){.two{grid-template-columns:1fr}}
+</style><style>#inn{display:none}
+html:not([data-vis=app]) :is(main,nav,#warn,#toast){display:none!important}
+html[data-vis=inn] #inn{display:block}
+#inn{max-width:420px;margin:auto;padding:36px 16px 48px}
+#inn h2{font-size:28px}#inn>*+*{margin-top:14px}#inn form>*+*{margin-top:14px}
+#inn button{width:100%}
+.pw{position:relative;display:block}.pw input{padding-right:74px}
+.pw #lv{position:absolute;right:2px;bottom:2px;width:auto;min-height:40px;border:0;background:none;color:var(--acc);text-decoration:underline;text-underline-offset:3px;padding:4px 12px}
+#le{color:var(--snart);font-weight:700}
+#konto{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
 </style></head><body>
-<header><div class="wrap"><h1>Vinkjelleren min</h1><div class="m" id="save" role="status">Henter …</div></div></header>
+<header><div class="wrap"><h1>Vinkjelleren min</h1><div class="m" id="save" role="status">Henter …</div></div></header><section id="inn"><h2>Logg inn</h2><p>Bruk kontoen du har i konsertappen din.</p><form id="lf" novalidate><label>E-post<input id="lm" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" enterkeyhint="next"></label><div class="pw"><label>Passord<input id="lp" type="password" autocomplete="current-password" enterkeyhint="go"></label><button type="button" id="lv" aria-pressed="false">Vis</button></div><p id="le" role="alert" hidden></p><button class="pri" id="lb">Logg inn</button></form><p class="m">Du er innlogget på denne enheten til du logger ut. Da slettes kopien som ligger her.</p></section>
 <div id="warn" role="alert" hidden></div>
 <main>
 <section id="v1"><div class="wrap" id="tom" hidden><h2>Kjelleren er tom</h2><p>Hent inn en kopi fra en annen enhet, eller legg til den første vinen.</p><div class="row"><label class="btn pri"><input type="file" accept=".json,application/json" data-f="restore"><span>Hent inn kopi</span></label><button data-nyvin>Legg til vin</button></div></div><div id="full"><div class="band"><div class="wrap"><h2>Når flaskene bør drikkes</h2><p class="m" id="sum"></p><div id="shelf"></div><div id="yrs" aria-hidden="true"></div></div></div>
@@ -124,7 +134,7 @@ body{display:flex;flex-direction:column}nav{order:1}#warn{order:2}main{order:3;p
 <div class="tools"><label>Søk<input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Produsent, land, distrikt eller drue"></label><label>Sorter etter<select id="sort"><option value="d">Distrikt</option><option value="s">Drikkevindu</option><option value="v">Årgang</option><option value="n">Navn</option></select></label><label>Vis<select id="flt"></select></label></div>
 <div id="pics" hidden><span id="pn"></span><button id="addp">Legg til bilder</button></div><p class="m" id="cnt" role="status"></p><div id="flat"></div>
 <div class="row"><button id="addw" class="pri">Legg til vin</button><button id="csv" hidden>Last ned som Excel-fil (CSV)</button></div>
-<div class="row"><button id="bak" hidden>Lagre sikkerhetskopi</button><label class="btn"><input type="file" accept=".json,application/json" data-f="restore"><span>Hent inn kopi</span></label></div><details><summary><span>Om drikkevinduene og tallene</span></summary><div class="m" id="about"></div></details></div></section>
+<div class="row"><button id="bak" hidden>Lagre sikkerhetskopi</button><label class="btn"><input type="file" accept=".json,application/json" data-f="restore"><span>Hent inn kopi</span></label></div><div id="konto" hidden><span class="m" id="hvem"></span><button id="ut">Logg ut</button></div><details><summary><span>Om drikkevinduene og tallene</span></summary><div class="m" id="about"></div></details></div></section>
 <section id="v3" hidden><div class="wrap"><h2>Vinrommet</h2>
 <div class="seg" role="group" aria-label="Visning"><button data-m="front">Reol</button><button data-m="3d">3D</button><button data-m="edit">Bygg rom</button></div>
 <div id="task" hidden role="status"><span id="tk"></span><button id="tx">Avbryt</button></div>
@@ -143,4 +153,4 @@ body{display:flex;flex-direction:column}nav{order:1}#warn{order:2}main{order:3;p
 <nav aria-label="Hovedmeny"><button data-t="1"><svg viewBox="0 0 24 24"><path d="M7 3h10l.6 5a5.6 5.6 0 0 1-11.2 0zM12 14v7M8.5 21h7M6.6 8h10.8"/></svg>I kveld</button><button data-t="2"><svg viewBox="0 0 24 24"><path d="M10 2.5h4V8c0 1.500 2 2.500 2 5v7.500a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V13c0-2.500 2-3.500 2-5zM8 14h8M8 18h8"/></svg>Flasker</button><button data-t="3"><svg viewBox="0 0 24 24"><path d="M3 3v18M21 3v18M3 9h18M3 15h18M3 21h18"/><circle cx="8" cy="6.500" r="1.700"/><circle cx="14" cy="12.500" r="1.700"/><circle cx="9" cy="18.500" r="1.700"/></svg>Vinrom</button><button data-t="4"><svg viewBox="0 0 24 24"><path d="M5 3.500h13a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5zM5 3.500v17M9 8.500h6M9 12.500h6"/></svg>Drukket</button></nav>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="toast" hidden role="status"><span id="tm"></span><button id="ta"></button></div>
-<script src="three.min.js"></script><script src="boot.js"></script></body></html>
+<script src="three.min.js"></script><script src="supabase.js"></script><script src="boot.js"></script></body></html>
